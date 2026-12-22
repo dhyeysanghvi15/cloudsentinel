@@ -9,6 +9,9 @@ Compare two AWS snapshots to see which permissions, logging settings and network
 [![License](https://img.shields.io/github/license/dhyeysanghvi15/cloudsentinel)](LICENSE)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
+
+![CloudSentinel demo showing posture scores, trends and priority findings](docs/dashboard.jpg)
+
 ## How it works
 
 ```mermaid
