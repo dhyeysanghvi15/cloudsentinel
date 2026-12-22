@@ -1,31 +1,26 @@
-# cloudsentinel
+# CloudSentinel · AWS security posture and IAM reviews
 
-Interactive cloud security posture + detection lab — **demo-ready on GitHub Pages, full mode on localhost**. 🛡️
+Compare two AWS snapshots to see which permissions, logging settings and network controls changed. The IAM policy checker explains findings and suggests smaller grants.
 
-[Live Demo](https://dhyeysanghvi15.github.io/cloudsentinel/) • [Run Locally](#run-locally) • [Modes](#modes) • [Proof](#proof-of-engineering) • [Build--ship-pages](#build--ship-pages) • [Guarantee](#0-aws-bill-guarantee)
-
----
+[Open the demo](https://dhyeysanghvi15.github.io/cloudsentinel/) · [Compare scans](https://dhyeysanghvi15.github.io/cloudsentinel/scans/) · [Read the policy checks](api/app/policy_doctor.py) · [Run locally](#run-locally)
 
 [![CI](https://github.com/dhyeysanghvi15/cloudsentinel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dhyeysanghvi15/cloudsentinel/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/dhyeysanghvi15/cloudsentinel/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/dhyeysanghvi15/cloudsentinel/actions/workflows/pages.yml)
 [![License](https://img.shields.io/github/license/dhyeysanghvi15/cloudsentinel)](LICENSE)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115.6-009688?logo=fastapi&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)
-![AWS bill](https://img.shields.io/badge/AWS%20bill-%240%20guarantee-111827?logo=amazonaws&logoColor=white)
+## How it works
 
-## Live Demo ☁️
-
-**GitHub Pages:** https://dhyeysanghvi15.github.io/cloudsentinel/  
-No backend. Click around immediately.
-
-**Runs locally in 2 minutes:**
-```bash
-cp .env.example .env
-make dev
-make web
+```mermaid
+flowchart TD
+  A["Next.js dashboard"] -->|Demo| B["Bundled snapshots and local storage"]
+  A -->|Local API| C["FastAPI"]
+  C --> D["SQLite scan history"]
+  C --> E["IAM policy checks"]
+  C -->|Optional| F["Read-only AWS queries"]
 ```
 
-## What you’ll see in 60 seconds ⚡
+## Try the demo
 
 <details open>
 <summary><strong>Click path (start-to-finish)</strong></summary>
@@ -68,7 +63,7 @@ make web
 
 </details>
 
-## Core Features ✅
+## Core features
 
 | Feature | Why it matters | Where |
 |---|---|---|
@@ -111,8 +106,20 @@ make web
 ## Run locally
 
 ```bash
+git clone https://github.com/dhyeysanghvi15/cloudsentinel.git
+cd cloudsentinel
+```
+
+Use Docker Compose, Make, Node.js and npm. Run the API in one terminal and the web app in another, both from the repository root.
+
+```bash
+# Terminal 1
 cp .env.example .env
 make dev
+```
+
+```bash
+# Terminal 2
 make web
 ```
 
@@ -125,9 +132,9 @@ Open `http://localhost:3000` → header → **Mode → Local API**.
   - `.github/workflows/pages.yml`
   - `.github/workflows/ci.yml`
 
-## $0 AWS bill guarantee
+## Scope and verification
 
-**No Terraform apply. No AWS resources created.**
+Run `make test` for the API suite. The [local validator](api/app/policy_doctor.py) checks policy structure and broad grants. An empty findings list cannot establish a principal’s effective permissions. The public demo uses bundled data, so its scores describe example configurations.
 
 - Demo Mode: zero backend.
 - Local Mode: localhost-only + local SQLite.
